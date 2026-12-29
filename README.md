@@ -16,6 +16,7 @@ This repository powers the frontend code behind the Common Ground Davis [commong
   - [Condensed Mission Statement / About](#condensed-mission-statement--about)
   - [Full Mission Statement / About](#full-mission-statement--about)
   - [How the club was founded](#how-the-club-was-founded)
+- [Constitution](#constitution)
 - [Repository Maintainers](#repository-maintainers)
   - [DNS / domain contact](#dns--domain-contact)
   - [Website content contact](#website-content-contact-until-june-2027)
@@ -43,7 +44,7 @@ The most up-to-date info is at [commongrounddavis.com](https://commongrounddavis
 
 Common Ground Davis brings together UC Davis students who disagree politically, into structured debates built around the Steelman argument - before presenting an argument members must accurately present the strongest interpretation of the opposing argument and explain why a reasonable person may hold that belief.
 
-We are founded & led by two co-leaders who disagree politically and practice what they preach.
+We are founded & led by two Co-Presidents who disagree politically and practice what they preach.
 
 ## Full Mission Statement / About
 
@@ -89,11 +90,21 @@ After Vijit Dua published [an independent journal piece](https://vijitdua.com/bl
 
 ---
 
+# Constitution
+
+The club's rules live in the constitution: **[commongrounddavis.com/constitution](https://commongrounddavis.com/constitution)**. It covers membership, officers, how decisions and votes work, conduct, money, and club accounts. Every past version stays public there as a PDF.
+
+If this README and the constitution ever disagree, **the constitution wins**. Please fix the README when you notice it.
+
+To publish a new version, follow the steps at the top of [`app/config/constitution.ts`](app/config/constitution.ts). The page says "being finalized" until the first version is added there.
+
+---
+
 # Repository Maintainers
 
 | Role | Person | Contact |
 | --- | --- | --- |
-| Domain owner (Cloudflare DNS / billing) | Vijit Dua | `@vijitdua` (club Discord) · [commongrounddavis.com](https://commongrounddavis.com) |
+| Domain holder, on the club's behalf (Cloudflare DNS / billing) | Vijit Dua | `@vijitdua` (club Discord) · [commongrounddavis.com](https://commongrounddavis.com) |
 | Website content / repo maintainer | [Vijit Dua](https://vijitdua.com) | `@vijitdua` (club Discord) |
 
 ### DNS / domain contact
@@ -102,7 +113,9 @@ The **domain** is the website address — [commongrounddavis.com](https://common
 
 Right now the domain's apex points at this GitHub repo. So for normal webpage changes, you can simply edit the code in this repository and push the way this README describes below — you don't need Vijit for that.
 
-If you ever move off this repository, or need DNS / domain changes for any other reason, contact him. As long as you're the club lead, he'll make those changes without hesitation even post graduation.
+If you ever move off this repository, or need DNS / domain changes for any other reason, contact him. As long as you're a current officer, he'll make those changes without hesitation even post graduation. If both Co-Presidents ask, he transfers the domain to the club or to another person they name within 14 days.
+
+The official rules for this are in the [constitution](https://commongrounddavis.com/constitution), Article XI, section 3.
 
 - **Contact:** Vijit Dua — `@vijitdua` (club Discord if still active / present), or [vijitdua.com/contact](https://vijitdua.com/contact)
 
@@ -122,7 +135,7 @@ Ideally a new content contact is listed above (and in [`app/config/site.ts`](app
 
 # Interest Form + Discord notify
 
-Public join intake is a **Google Form** (UC Davis accounts only). [`/join`](https://commongrounddavis.com/join) links out to it. Config: [`app/config/forms.ts`](app/config/forms.ts) (`INTEREST_FORM_URL`). Contact is **mailto** to current co-leads (no second Form for v1).
+Public join intake is a **Google Form** (UC Davis accounts only). [`/join`](https://commongrounddavis.com/join) links out to it. Config: [`app/config/forms.ts`](app/config/forms.ts) (`INTEREST_FORM_URL`). Contact is **mailto** to `officers@` and current officers (no second Form for v1).
 
 ### Create / update the Interest Form
 
@@ -163,7 +176,7 @@ flowchart LR
 
 ### Static Generation & GitHub Pages
 
-- We deploy by using **React Router with `ssr: false` + `prerender`** ([`react-router.config.ts`](react-router.config.ts)). That bakes real HTML for `/`, `/about`, `/debate-format`, `/leadership`, `/join`, `/contact`, `/support`, `/discord`, `/links`, `/directory`, `/constitution` (and `/aggie-life` once its URL is set in `app/config/links.ts`) into `build/client`. The build script then copies React Router’s SPA shell to `404.html` so unknown paths get a real **HTTP 404** from GitHub Pages (SPA boots → `$` route → NotFound UI — not a fake 200).
+- We deploy by using **React Router with `ssr: false` + `prerender`** ([`react-router.config.ts`](react-router.config.ts)). That bakes real HTML for `/`, `/about`, `/debate-format`, `/leadership` (plus one page per person), `/team`, `/join`, `/contact`, `/support`, `/discord`, `/links`, `/directory`, `/constitution` (and `/aggie-life` once its URL is set in `app/config/links.ts`) into `build/client`. The build script then copies React Router’s SPA shell to `404.html` so unknown paths get a real **HTTP 404** from GitHub Pages (SPA boots → `$` route → NotFound UI — not a fake 200).
 - Site knobs live under [`app/config/`](app/config/): `links.ts` (every club URL — Discord invite, AggieLife, socials, officers email; empty = hidden everywhere), `constitution.ts` (every constitution version + how to add one), `directory.ts` (/directory entries), `site.ts` (SEO, analytics, maintainers), `meetings.ts`, `leadership.ts` (people + terms), `forms.ts` (Google Form), `format.ts` (debate cycle — also feeds the home page summary), `faq.ts` (FAQ items per page), `about.ts` (README mission, verbatim).
 - `public/CNAME` tells Pages the custom domain is `commongrounddavis.com`. `public/.nojekyll` tells Pages not to run Jekyll on the uploaded files (avoids Jekyll mangling asset paths).
 - The generated static content is then hosted on GitHub Pages by **[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)**: on every push to `production`, Actions runs `npm ci` → `npm run build` → uploads `build/client` → `actions/deploy-pages` → creates an incrementing dated tag/release (`v2026.10.07.1`, `.2` same day, etc.) as `github-actions[bot]`.
@@ -172,7 +185,7 @@ flowchart LR
 
 ### Cloudflare
 
-- Domain ownership: The domain [commongrounddavis.com](https://commongrounddavis.com) is owned by Vijit Dua (@vijitdua on discord) as of October 15, 2026
+- Domain ownership: The domain [commongrounddavis.com](https://commongrounddavis.com) belongs to the club and is registered in Vijit Dua's name (@vijitdua on discord) on the club's behalf, as of October 15, 2026. See [DNS / domain contact](#dns--domain-contact) for why
 - Costs: $10/yr
 - Connection to static data: This domain points directly to our github pages, with no proxy enabled (no IP address to hide, no need for unnecessary added latency)
 
@@ -182,7 +195,8 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | `@` (apex) | `A` ×4 | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | DNS only | Official GitHub Pages IPs for apex domains |
 | `www` | `CNAME` | `commongrounddavis.github.io` | DNS only | [commongrounddavis](https://github.com/commongrounddavis) org Pages hostname; GitHub can redirect www ↔ apex once both are set |
-| (email) | `MX` / `TXT` | TODO: fill in | — | Receive-only `officers@commongrounddavis.com`, forwarding to every current officer. See [Email forwarding](#email-forwarding). |
+| `@` (email) | `MX` ×3 | `route1.mx.cloudflare.net`, `route2.mx.cloudflare.net`, `route3.mx.cloudflare.net` | — | Cloudflare Email Routing. Receive-only `officers@commongrounddavis.com`, forwarding to every current officer. See [Email forwarding](#email-forwarding). |
+| `@` (email) | `TXT` | `v=spf1 include:_spf.mx.cloudflare.net ~all` | — | SPF record for Cloudflare Email Routing |
 
 If GitHub ever publishes new Pages IPs, update the apex `A` records to match [GitHub’s custom-domain docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Vijit Dua (`@vijitdua` on discord `inbox@vijitdua.com` or `vijitdua.com/contact`) is the person who can change these in Cloudflare. 
 
@@ -190,7 +204,7 @@ If GitHub ever publishes new Pages IPs, update the apex `A` records to match [Gi
 
 ```mermaid
 flowchart LR
-  Sender[Someone emails<br/>officers@commongrounddavis.com] --> Fwd["Forwarding<br/>(TODO: service)"]
+  Sender[Someone emails<br/>officers@commongrounddavis.com] --> Fwd["Forwarding<br/>(Cloudflare Email Routing)"]
   Fwd --> O1[Officer A<br/>@ucdavis.edu]
   Fwd --> O2[Officer B<br/>@ucdavis.edu]
   Fwd --> O3[Officer C<br/>@ucdavis.edu]
@@ -198,12 +212,12 @@ flowchart LR
 ```
 
 - **What it is:** `officers@commongrounddavis.com` is a **receive-only** address. Every email sent to it is forwarded to all current officers. Nothing is ever sent *from* it.
-- **Where it's set up:** TODO: fill in (service, e.g. Cloudflare Email Routing / Google Group; MX + SPF/TXT records; who can edit the recipient list).
+- **Where it's set up:** Cloudflare Email Routing, on the club domain. The MX and SPF records are in the [Cloudflare](#cloudflare) table above. Vijit Dua (`@vijitdua` on discord) can edit the recipient list, since it sits with the domain.
 - **Replying:** officers reply from **their own address as listed in [`app/config/leadership.ts`](app/config/leadership.ts)** and **always CC `officers@`** (Reply all usually does this, since forwarded mail keeps `officers@` in To) so every officer stays in the loop.
 - **What the site promises:** [`/contact`](app/pages/contact.tsx) tells the public that replies only come from the current officers' emails (read automatically from `leadership.ts`) and that `officers@` itself, or any other address, is *not us*. So when officers change:
   1. Update `leadership.ts` (end the old tenure, add the new one, with the new officer's `email`).
   2. Update the forwarding recipients to match the same list.
-- **Turning it off:** set `officersEmail` to `""` in [`app/config/links.ts`](app/config/links.ts). /contact falls back to the co-lead directory ("Questions? Email a co-lead.").
+- **Turning it off:** set `officersEmail` to `""` in [`app/config/links.ts`](app/config/links.ts). /contact falls back to the Co-President directory ("Questions? Email a co-lead.").
 
 ---
 
