@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import type { Route } from "./+types/constitution";
 import { LinkIcon } from "../components/link-icon";
 import {
+  AMENDMENT_LOG,
   currentConstitution,
   fmtDate,
   fmtShortDate,
@@ -119,6 +120,32 @@ export default function Constitution(): React.ReactNode {
           </ol>
         </>
       ) : null}
+
+      <h2 className="doc-history-title title-plain">Amendment log</h2>
+      <ol className="doc-history">
+        {AMENDMENT_LOG.map((amendment) => (
+          <li key={amendment.version}>
+            <div className="doc-history-main">
+              <p className="doc-history-head">
+                <strong>Version {amendment.version}</strong>
+              </p>
+              <p className="doc-meta">
+                In effect from {fmtShortDate(amendment.effective)} · Article: {amendment.article}
+              </p>
+              {amendment.oldWording ? (
+                <p className="doc-summary">Old wording: {amendment.oldWording}</p>
+              ) : null}
+              <p className="doc-summary">
+                {amendment.oldWording ? "New wording: " : null}
+                {amendment.newWording}
+              </p>
+              <p className="doc-meta">Proposed by: {amendment.proposedBy}</p>
+              <p className="doc-meta">Officer vote: {amendment.officerVote}</p>
+              <p className="doc-meta">Member challenge or vote: {amendment.memberResult}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
