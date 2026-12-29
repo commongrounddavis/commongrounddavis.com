@@ -6,7 +6,7 @@ import { WHAT_WE_DO } from "../config/format";
 import {
   MEETINGS_LAST_UPDATED,
   ONE_OFF_MEETINGS,
-  REGISTERING,
+  MEETING_TIME_TBD,
   REGULAR_MEETING,
 } from "../config/meetings";
 import { LINKS } from "../config/links";
@@ -126,7 +126,7 @@ export default function Home(): React.ReactNode {
 
       <section id="meetings" className="home-section">
         <h1>Meetings</h1>
-        {REGISTERING ? null : (
+        {MEETING_TIME_TBD ? null : (
           <p className="home-meetings-when">
             {REGULAR_MEETING?.summary ?? "TBD"}
           </p>
@@ -134,7 +134,7 @@ export default function Home(): React.ReactNode {
         {REGULAR_MEETING?.notes ? (
           <p
             className="home-meetings-status"
-            style={REGISTERING ? { marginTop: "1.5rem" } : undefined}
+            style={MEETING_TIME_TBD ? { marginTop: "1.5rem" } : undefined}
           >
             <MeetingsNotice text={REGULAR_MEETING.notes} />
           </p>
@@ -155,7 +155,7 @@ export default function Home(): React.ReactNode {
         ) : null}
         <p className="home-meetings-note">
           Last updated {MEETINGS_LAST_UPDATED}.
-          {REGISTERING ? null : (
+          {MEETING_TIME_TBD ? null : (
             <>
               <br />
               Join our <Link to="/discord">Discord</Link> for the latest updates.
