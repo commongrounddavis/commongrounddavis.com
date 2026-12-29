@@ -103,21 +103,40 @@ export const PEOPLE: Person[] = [
     He is interested in trying to resolve disagreements and minimize antagonization and radicalization in US politics, as well as improving political understanding overall.
     `.trim(),
   },
+  {
+    slug: "david-brownlee",
+    name: "David Brownlee",
+    email: "dgbrownlee@ucdavis.edu",
+    discordHandle: "Dalekvaderofborg",
+    discordUserId: "1338836443572994089",
+    twitter: "https://x.com/Davidgbrownlee",
+    instagram: "https://www.instagram.com/davidgbrownlee/",
+    linkedin: "https://www.linkedin.com/in/davidgbrownlee/",
+    photoSrc: "/team/david-brownlee.webp",
+    bio: `
+    David Brownlee is an economics and political science major at UC Davis with interests in going into law. He has always been into the practice of both organized and impromptu debate, as he has found it to either change his own views on matters or strengthen them.
+
+    When he was 14, he spent his afternoons reading Das Kapital by Karl Marx and Atlas Shrugged by Ayn Rand concurrently. Through his self-education, he has been able to grasp a mix of independent views and an understanding of both sides of an issue. His interest in Common Ground comes from his belief that intellectual diversity is not only key to a free-thinking society but also a beautiful thing, so long as everyone is able to speak their minds in a cordial manner.
+
+    His hobbies are woodworking, hunting, and horror movies.
+    `.trim(),
+  },
 ];
 
 export const TENURES: Tenure[] = [
   { personSlug: "vijit-dua", role: "Co-Lead / President", csiTitle: "Primary Leader", start: "2026-09-23", end: null },
   { personSlug: "joshua-harris", role: "Co-Lead / President", csiTitle: "Secondary Leader", start: "2026-09-23", end: null },
   { personSlug: "joey-lee", role: "Financial Officer", csiTitle: "Treasurer/Financial Officer", start: "2026-09-23", end: null },
+  { personSlug: "david-brownlee", role: "Press Officer", start: "2027-01-01", end: null },
 ];
 
-export const LEADERSHIP_LAST_UPDATED = "October 17, 2026";
+export const LEADERSHIP_LAST_UPDATED = "December 29, 2026";
 
 /* ----------------------------------------------------------------------- */
 /* Derived — don't edit below for content changes.                          */
 /* ----------------------------------------------------------------------- */
 
-const ROLE_ORDER = ["Co-Lead / President", "Treasurer"];
+const ROLE_ORDER = ["Co-Lead / President", "Financial Officer", "Press Officer"];
 
 export function getPerson(slug: string): Person | undefined {
   return PEOPLE.find((p) => p.slug === slug);
