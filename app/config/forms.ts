@@ -58,18 +58,12 @@ export const INTEREST_FORM: ClubForm = {
       helpText: "Use your @ucdavis.edu address.",
     },
     {
-      id: "standing",
-      label: "Year / standing",
+      id: "graduation-year",
+      label: "Graduation year",
       type: "single",
       required: true,
-      options: [
-        "1st year",
-        "2nd year",
-        "3rd year",
-        "4th+ year",
-        "Graduate",
-        "Other",
-      ],
+      options: ["2027", "2028", "2029", "2030", "2031", "2032", "Other"],
+      helpText: "The live form updates these years by itself.",
     },
     {
       id: "why",
