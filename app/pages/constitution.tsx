@@ -130,7 +130,7 @@ export default function Constitution(): React.ReactNode {
                 <strong>Version {amendment.version}</strong>
               </p>
               <p className="doc-meta">
-                In effect from {fmtShortDate(amendment.effective)} · Article: {amendment.article}
+                In effect from {fmtShortDate(amendment.effective)} · Articles changed: {amendment.article}
               </p>
               {amendment.oldWording ? (
                 <p className="doc-summary">Old wording: {amendment.oldWording}</p>
