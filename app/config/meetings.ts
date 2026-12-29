@@ -16,19 +16,20 @@ export type OneOffMeeting = {
 };
 
 /**
- * While true, Meetings skips the time ("TBD") and shows CLUB_STATUS first.
+ * While true, Meetings skips the time ("TBD") and shows the notes below first.
  * Turn this off once a real meeting time exists.
  */
-export const REGISTERING = true;
+export const MEETING_TIME_TBD = true;
 
 export const CLUB_STATUS =
-  "We're brand new and still registering, so we won't be an official student organization until Winter Quarter 2027.\nWe plan to host unofficial meetings and debates on Discord sooner than that.\nYou can still join those, and we'd like to see you there.";
+  "Yes, we're a registered student organization at UC Davis.\nWe're still setting our regular meeting time for Winter Quarter 2027. We'll announce it on Discord.";
 
 export const REGULAR_MEETING: RegularMeeting | null = {
   summary: "TBD",
-  notes: CLUB_STATUS,
+  notes:
+    "We're still setting our regular meeting time for Winter Quarter 2027.\nWe'll announce it on Discord.",
 };
 
 export const ONE_OFF_MEETINGS: OneOffMeeting[] = [];
 
-export const MEETINGS_LAST_UPDATED = "October 16, 2026";
+export const MEETINGS_LAST_UPDATED = "December 28, 2026";
