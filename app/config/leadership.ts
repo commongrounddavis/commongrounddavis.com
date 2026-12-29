@@ -127,7 +127,7 @@ export const TENURES: Tenure[] = [
   { personSlug: "vijit-dua", role: "Co-Lead / President", csiTitle: "Primary Leader", start: "2026-09-23", end: null },
   { personSlug: "joshua-harris", role: "Co-Lead / President", csiTitle: "Secondary Leader", start: "2026-09-23", end: null },
   { personSlug: "joey-lee", role: "Financial Officer", csiTitle: "Treasurer/Financial Officer", start: "2026-09-23", end: null },
-  { personSlug: "david-brownlee", role: "Press Officer", start: "2026-12-29", end: null },
+  { personSlug: "david-brownlee", role: "Press Officer", start: "2027-01-01", end: null },
 ];
 
 export const LEADERSHIP_LAST_UPDATED = "December 29, 2026";
