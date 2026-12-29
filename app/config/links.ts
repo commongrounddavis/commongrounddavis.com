@@ -22,9 +22,8 @@ export const LINKS = {
   /** Shared, receive-only inbox. Forwards to every current officer (confirmed working Nov 2026). */
   officersEmail: "officers@commongrounddavis.com",
 
-  // TODO: fill in the AggieLife club page URL once CSI approves us (e.g. "https://aggielife.ucdavis.edu/organization/...").
-  // Setting it turns on /aggie-life (redirect), the /links card and the header menu item.
-  aggieLife: "",
+  /** Public AggieLife club page. Turns on /aggie-life (redirect), the /links card and the header menu item. */
+  aggieLife: "https://aggielife.ucdavis.edu/CGD/club_signup",
 
   // Club social accounts. TODO: fill in each one when the account exists. Full URL, e.g. "https://www.instagram.com/<handle>/".
   instagram: "", // TODO: fill in when the club Instagram exists
