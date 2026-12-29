@@ -15,8 +15,8 @@
  * Never delete an entry or a PDF. Old versions stay public.
  *
  * While this array is empty, /constitution says "being finalized" and nothing
- * on the site links to it. The first entry turns on the footer, header and
- * /links links automatically.
+ * on the site links to it. The first entry turns on the footer and header
+ * links automatically.
  *
  * Dates are ISO (YYYY-MM-DD).
  */

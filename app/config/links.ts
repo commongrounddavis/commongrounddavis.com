@@ -8,8 +8,6 @@
  * Only paste public URLs here. Never secrets (webhooks, API keys) — this repo is public.
  */
 
-import { hasConstitution } from "./constitution";
-
 export const LINKS = {
   /**
    * Real Discord invite. The site always links to /discord, which redirects here,
@@ -59,6 +57,7 @@ export type LinkIconName =
   | "join"
   | "aggielife"
   | "constitution"
+  | "website"
   | "mail"
   | "info"
   | "link";
@@ -98,32 +97,30 @@ export const FOOTER_ICONS: ClubLink[] = [
   { label: "AggieLife", href: AGGIELIFE_URL ? "/aggie-life" : "", icon: "aggielife" as const },
 ].filter(present);
 
-/** Cards on /links, top to bottom. Hidden when href is empty. */
+/** Cards on /links, top to bottom. Hidden when href is empty. Socials show up between AggieLife and Website. */
 export const LINK_PAGE_ITEMS: ClubLink[] = [
   {
-    label: "Join our Discord",
-    subtitle: "Discord server · Free to join",
+    label: "Discord Server",
     href: DISCORD_INVITE_URL ? "/discord" : "",
     icon: "discord" as const,
   },
   {
     label: "Become a Member",
-    subtitle: "Interest form · UC Davis students",
+    subtitle: "Interest Form",
     href: LINKS.join,
     icon: "join" as const,
   },
   {
     label: "AggieLife",
-    subtitle: "Official club page",
+    subtitle: "UC Davis Aggie Life Club Page",
     href: AGGIELIFE_URL ? "/aggie-life" : "",
     icon: "aggielife" as const,
   },
   ...SOCIALS.filter((s) => s.icon !== "discord"),
   {
-    label: "Constitution",
-    subtitle: "Every version, public",
-    href: hasConstitution() ? "/constitution" : "",
-    icon: "constitution" as const,
+    label: "Website",
+    href: "/",
+    icon: "website" as const,
   },
 ].filter(present);
 
