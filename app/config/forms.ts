@@ -28,7 +28,7 @@ export const INTEREST_FORM_GOOGLE_DESCRIPTION = `UC Davis students only (@ucdavi
 
 Common Ground Davis is a political debate club for people who disagree and want to understand each other — not to recruit you into a party or crown a winner. Before anyone argues their side, they must steelman the other: state the strongest version of the opposing view and why a reasonable person might hold it.
 
-We’re registering as a student org soon. This form is the founding-cohort / interest waitlist. Optional political-lean questions are only for pairing speakers later — never to exclude anyone.
+We’re a registered student organization at UC Davis. This form is how you apply to join. Optional political-lean questions are only for pairing speakers later — never to exclude anyone.
 
 Ongoing debate topic ideas (once you’re in): Discord, not this form.
 
