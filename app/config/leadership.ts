@@ -123,9 +123,11 @@ export const PEOPLE: Person[] = [
   },
 ];
 
+export const CO_PRESIDENT_ROLE = "Founder & Co-President";
+
 export const TENURES: Tenure[] = [
-  { personSlug: "vijit-dua", role: "Co-Lead / President", csiTitle: "Primary Leader", start: "2026-09-23", end: null },
-  { personSlug: "joshua-harris", role: "Co-Lead / President", csiTitle: "Secondary Leader", start: "2026-09-23", end: null },
+  { personSlug: "vijit-dua", role: CO_PRESIDENT_ROLE, csiTitle: "Primary Leader", start: "2026-09-23", end: null },
+  { personSlug: "joshua-harris", role: CO_PRESIDENT_ROLE, csiTitle: "Secondary Leader", start: "2026-09-23", end: null },
   { personSlug: "joey-lee", role: "Financial Officer", csiTitle: "Treasurer/Financial Officer", start: "2026-09-23", end: null },
   { personSlug: "david-brownlee", role: "Press Officer", start: "2027-01-01", end: null },
 ];
@@ -136,7 +138,7 @@ export const LEADERSHIP_LAST_UPDATED = "December 29, 2026";
 /* Derived — don't edit below for content changes.                          */
 /* ----------------------------------------------------------------------- */
 
-const ROLE_ORDER = ["Co-Lead / President", "Financial Officer", "Press Officer"];
+const ROLE_ORDER = [CO_PRESIDENT_ROLE, "Financial Officer", "Press Officer"];
 
 export function getPerson(slug: string): Person | undefined {
   return PEOPLE.find((p) => p.slug === slug);
