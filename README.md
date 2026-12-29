@@ -217,7 +217,7 @@ flowchart LR
 - **What the site promises:** [`/contact`](app/pages/contact.tsx) tells the public that replies only come from the current officers' emails (read automatically from `leadership.ts`) and that `officers@` itself, or any other address, is *not us*. So when officers change:
   1. Update `leadership.ts` (end the old tenure, add the new one, with the new officer's `email`).
   2. Update the forwarding recipients to match the same list.
-- **Turning it off:** set `officersEmail` to `""` in [`app/config/links.ts`](app/config/links.ts). /contact falls back to the Co-President directory ("Questions? Email a co-lead.").
+- **Turning it off:** set `officersEmail` to `""` in [`app/config/links.ts`](app/config/links.ts). /contact falls back to the Co-President directory ("Questions? Email a Co-President.").
 
 ---
 
