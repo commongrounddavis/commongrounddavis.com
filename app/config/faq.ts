@@ -16,7 +16,7 @@ export const JOIN_FAQ: FaqItem[] = [
     a: "No. Most of the room is audience: you ask questions and answer the anonymous check at the end. Speak when you want to.",
   },
   {
-    q: "Is the club official yet?",
+    q: "Is the club official?",
     a: CLUB_STATUS,
   },
   {
@@ -53,10 +53,10 @@ export const FORMAT_FAQ: FaqItem[] = [
   },
   {
     q: "What happens if someone breaks the rules?",
-    a: "Usually just a reminder from the moderator. If it keeps happening, they sit out their next turn, and after that they're asked to leave the meeting. Being removed from the club is rare: two officers have to agree, and they hear the person out first.",
+    a: "Usually just a reminder from the moderator. If it keeps happening, they sit out their next turn, and after that they're asked to leave the meeting. Being removed from the club is rare: it takes two-thirds of the officers or both Co-Presidents, and they hear the person out first.",
   },
   {
-    q: "What gets someone removed right away?",
+    q: "What gets someone suspended right away?",
     a: "Threats, slurs, harassment, sharing someone's personal info, or recording or posting someone without asking.",
   },
   {
