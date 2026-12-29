@@ -5,7 +5,7 @@
 
 export const ABOUT_CONDENSED = [
   "Common Ground Davis brings together UC Davis students who disagree politically, into structured debates built around the Steelman argument - before presenting an argument members must accurately present the strongest interpretation of the opposing argument and explain why a reasonable person may hold that belief.",
-  "We are founded & led by two co-leaders who disagree politically and practice what they preach.",
+  "We are founded & led by two Co-Presidents who disagree politically and practice what they preach.",
 ] as const;
 
 export const ABOUT_PROBLEM = [
