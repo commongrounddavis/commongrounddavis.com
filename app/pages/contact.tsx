@@ -9,12 +9,12 @@ export function meta(_: Route.MetaArgs) {
   const leads = currentOfficers()
     .filter((o) => o.role === CO_PRESIDENT_ROLE)
     .map((o) => o.person.name);
-  const who = leads.length ? leads.join(" or ") : "a co-lead";
+  const who = leads.length ? leads.join(" or ") : "a Co-President";
   return pageMeta({
     title: "Contact",
     description: OFFICERS_EMAIL
       ? `Email ${OFFICERS_EMAIL} to reach every Common Ground Davis officer, or email ${who} directly.`
-      : `Email ${who} — Common Ground Davis co-leads — about membership, meetings, and general questions.`,
+      : `Email ${who} — Common Ground Davis Co-Presidents — about membership, meetings, and general questions.`,
     path: "/contact",
   });
 }
@@ -88,9 +88,9 @@ export default function Contact(): React.ReactNode {
         <OfficersInbox email={OFFICERS_EMAIL} />
       ) : (
         <>
-          {/* Fallback while officersEmail is "" — the original co-lead directory. */}
+          {/* Fallback while officersEmail is "" — the original Co-President directory. */}
           <p className="home-lead" style={{ marginTop: "1rem" }}>
-            Questions? Email a co-lead.
+            Questions? Email a Co-President.
           </p>
 
           <ul className="contact-leads">

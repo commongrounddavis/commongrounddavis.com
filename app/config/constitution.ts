@@ -1,7 +1,7 @@
 /**
  * Club constitution — every version, past and current. Public forever.
  *
- * ADDING A NEW VERSION (after it's final in Google Docs; post within 7 days):
+ * ADDING A NEW VERSION (after it's final in Google Docs; post within 72 hours):
  *   1. Export the PDF and drop it in public/constitution/, named
  *      common-ground-davis-constitution-v<N>.pdf
  *   2. Add one entry to the TOP of CONSTITUTION_VERSIONS below with
@@ -9,6 +9,8 @@
  *   3. On the entry that was current, set `ended` to the new version's
  *      effective date and `status` to "replaced" (or "reversed" if this
  *      change undoes it).
+ *   4. Add one entry to the TOP of AMENDMENT_LOG, copied from the amendment
+ *      log in the club's shared Drive.
  *
  * Never delete an entry or a PDF. Old versions stay public.
  *
@@ -36,15 +38,41 @@ export type ConstitutionVersion = {
 };
 
 export const CONSTITUTION_VERSIONS: ConstitutionVersion[] = [
-  // TODO: fill in when the first constitution is adopted. Example entry (every field):
-  // {
-  //   version: "1",
-  //   effective: "2027-01-15",
-  //   ended: null,
-  //   status: "current",
-  //   summary: "First constitution, adopted by the founding officers.",
-  //   pdf: "/constitution/common-ground-davis-constitution-v1.pdf",
-  // },
+  {
+    version: "1",
+    effective: "2026-12-28",
+    ended: null,
+    status: "current",
+    summary: "Original constitution.",
+    pdf: "/constitution/common-ground-davis-constitution-v1.pdf",
+  },
+];
+
+/** One row per change. Must match the amendment log in the club's shared Drive. */
+export type Amendment = {
+  version: string;
+  effective: string;
+  article: string;
+  oldWording: string | null;
+  newWording: string;
+  proposedBy: string;
+  officerVote: string;
+  /** Challenge or member vote result. */
+  memberResult: string;
+};
+
+/** Newest first. */
+export const AMENDMENT_LOG: Amendment[] = [
+  {
+    version: "1",
+    effective: "2026-12-28",
+    article: "All",
+    oldWording: null,
+    newWording: "Original constitution adopted.",
+    proposedBy: "Vijit Dua, Joshua Harris",
+    officerVote: "Passed, all officers voted yes",
+    memberResult: "Not applicable",
+  },
 ];
 
 /* ----------------------------------------------------------------------- */
