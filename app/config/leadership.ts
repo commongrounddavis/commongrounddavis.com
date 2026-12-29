@@ -61,7 +61,7 @@ export const PEOPLE: Person[] = [
     linkedin: "https://www.linkedin.com/in/vijitdua",
     twitter: "https://x.com/vijitdua",
     url: "https://vijitdua.com/links",
-    photoSrc: "https://vijitdua.com/assets/pfp-40.webp",
+    photoSrc: "/team/vijit-dua.webp",
     bio: `
     Vijit Dua is a Comp. Sci. student at UC Davis, an entrepreneurial engineer, a music producer, and co-founder of Common Ground Davis.
     He's outspoken about the lack of tolerance for opposing ideas and free speech at UC Davis, and about American Political polarization. 
