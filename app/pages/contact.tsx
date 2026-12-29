@@ -1,13 +1,13 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/contact";
-import { currentOfficers } from "../config/leadership";
+import { CO_PRESIDENT_ROLE, currentOfficers } from "../config/leadership";
 import { Avatar, PersonLinks } from "../components/team-member";
 import { DISCORD_INVITE_URL, OFFICERS_EMAIL } from "../config/links";
 import { pageMeta } from "../config/site";
 
 export function meta(_: Route.MetaArgs) {
   const leads = currentOfficers()
-    .filter((o) => o.role === "Co-Lead / President")
+    .filter((o) => o.role === CO_PRESIDENT_ROLE)
     .map((o) => o.person.name);
   const who = leads.length ? leads.join(" or ") : "a co-lead";
   return pageMeta({
@@ -78,7 +78,7 @@ function OfficersInbox({ email }: { email: string }): React.ReactNode {
 }
 
 export default function Contact(): React.ReactNode {
-  const leads = currentOfficers().filter((o) => o.role === "Co-Lead / President");
+  const leads = currentOfficers().filter((o) => o.role === CO_PRESIDENT_ROLE);
 
   return (
     <section className="home-section page-narrow">

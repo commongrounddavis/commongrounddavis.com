@@ -3,7 +3,7 @@ import { Faq } from "../components/faq";
 import { JOIN_FAQ } from "../config/faq";
 import { INTEREST_FORM_EMBED_URL, INTEREST_FORM_URL } from "../config/forms";
 import { CLUB_STATUS } from "../config/meetings";
-import { currentOfficers } from "../config/leadership";
+import { CO_PRESIDENT_ROLE, currentOfficers } from "../config/leadership";
 import { pageMeta } from "../config/site";
 
 export function meta(_: Route.MetaArgs) {
@@ -17,7 +17,7 @@ export function meta(_: Route.MetaArgs) {
 
 export default function Join(): React.ReactNode {
   const coLeads = currentOfficers().filter(
-    (o) => o.role === "Co-Lead / President" && o.person.email,
+    (o) => o.role === CO_PRESIDENT_ROLE && o.person.email,
   );
 
   return (
