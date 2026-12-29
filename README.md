@@ -143,20 +143,28 @@ Public join intake is a **Google Form** (UC Davis accounts only). [`/join`](http
 2. Settings → **Restrict to users in `ucdavis.edu`** (organization only).
 3. Responses → Link to Sheets.
 4. Copy the “Send” / share link → `INTEREST_FORM_URL` in `forms.ts`.
-5. Ongoing member **topic ideas** go in Discord `#topic-ideas` — not this Form.
+5. Ongoing member **topic ideas** go in Discord `#topic-suggestions` — not this Form.
 
-### Apps Script → Discord ping
+### Apps Script → Discord and the club's sheets
 
-Source: [`scripts/interest-form-discord.gs`](scripts/interest-form-discord.gs). It posts each new response into Discord as one embed (club blue, one field per question, long answers split so they fit Discord's limits). The webhook URL stays in Apps Script **Script Properties** — never in this repo.
+Source: [`scripts/interest-form-discord.gs`](scripts/interest-form-discord.gs). It is a copy of the "CGD automations" project attached to the Interest Form. Edit the live project, then update the copy here. It:
 
-1. In the Common Ground Davis Discord, open the channel that should get form pings → Integrations → Webhooks → New Webhook. Copy the webhook URL. Do not commit it.
-2. Open the Interest Form → Extensions → Apps Script. Delete the placeholder `Code.gs` contents and paste in `scripts/interest-form-discord.gs`.
-3. Project Settings (gear) → Script Properties → Add property. Name: `DISCORD_WEBHOOK_URL`. Value: the webhook URL from step 1. Optional second property: `RESPONSE_SHEET_URL`, the Google Sheet link for the form responses. When it is set, every Discord post includes that link under "Full responses" so leads can open the whole sheet. If you skip it, the script uses the sheet already linked to the Form, when there is one.
-4. In the editor, select `installTrigger` and Run. Approve the permissions (it needs to read form responses and call Discord).
-5. Select `sendTest` and Run. A "New interest form" message should show up in that channel. Delete the test message.
-6. Submit one real test response on the form to confirm a live submission posts too.
+- posts each new application in the officers' Discord channel, without the answers (constitution, Article IV, section 3), and retries every 10 minutes until Discord accepts it
+- turns that message green once someone has reached out
+- copies people to the Member List when they are marked Accepted
+- runs the sorting, quarter and attendance features of the Member List
+- formats and checks the Member List, Warning log, Spending log and Interview notes
+- keeps the graduation years on the form up to date
 
-Each Discord field is the question title, then the answer in bold, then the question's description as a quote under it. That description is the gray text under the question in the form editor. Google only keeps it on the Form, not in the response Sheet, so paste the script into the Form (Extensions → Apps Script), not the Sheet. Checkbox answers and grid rows are included. The Sheet path still posts answers, but without descriptions.
+To set it up again:
+
+1. Discord: officers' form channel → Integrations → Webhooks → New Webhook. Copy the URL. Never commit it.
+2. Interest Form → three dots → Apps Script. Paste in `scripts/interest-form-discord.gs`.
+3. Project Settings → Script Properties. Add `DISCORD_WEBHOOK_URL`, and the file IDs `MEMBER_SHEET_ID`, `WARNING_LOG_ID`, `SPENDING_LOG_ID` and `INTERVIEW_NOTES_ID` (the long part of each sheet's link).
+4. Run `installTriggers` once and approve the permissions. Then run `repairSheets`.
+5. Run `testDiscord`. A test message shows up in the channel and deletes itself.
+
+Once a year, add the new quarter dates to `QUARTER_STARTS`. When a new officer role is created, add it to `ROLES`. The Officer Handbook (private Drive) covers fixes.
 
 ---
 
